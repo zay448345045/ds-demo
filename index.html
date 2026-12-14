@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Hollow Wake MMO in the browser: a client for the authoritative server over WebSocket." />
+<meta name="color-scheme" content="dark" />
+<title>Hollow Wake MMO</title>
+<link rel="icon" href="./favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<style>
+  #boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+          background: #0b0d10; color: #cfd6e0; font: 14px/1.6 system-ui, sans-serif; z-index: 9999;
+          text-align: center; padding: 24px; }
+  #boot.hide { display: none; }
+  #boot small { display: block; opacity: .6; margin-top: 8px; font-size: 12px; }
+  #boot.err { color: #ff9c9c; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>Hollow Wake MMO needs JavaScript and WebGL.</noscript>
+<div id="boot">正在加载 Hollow Wake…<small id="boot-detail">选择加速线路</small></div>
+<script type="module">
+/* ---------------------------------------------------------------
+ * GitHub Pages + gh-proxy 加速引导
+ * 背景：GitHub Pages 单连接吞吐极低，1.9MB 主包会卡住加载。
+ * 加速站对 raw 文件返回 text/plain，不能直接作为 <script type="module" src>，
+ * 因此这里 fetch 文本 -> Blob -> import；CSS 取回文本改写 url() 后内联。
+ * ------------------------------------------------------------- */
+const OWNER = 'zay448345045';
+const REPO = 'ds-demo';
+const TAG = 'v1';
+const ASSETS = { js: 'assets/index-tRLONO0W.js', css: 'assets/style-HnI3Wv43.css' };
+
+const PROXIES = [
+  `https://gh.jsdelivr.fyi/https://raw.githubusercontent.com/${OWNER}/${REPO}/${TAG}/`,
+  `https://github.fxxk.dedyn.io/https://raw.githubusercontent.com/${OWNER}/${REPO}/${TAG}/`,
+  `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@${TAG}/`,
+];
+const sameOrigin = new URL('./', location.href).href;
+
+const boot = document.getElementById('boot');
+const detail = document.getElementById('boot-detail');
+const say = (t) => { if (detail) detail.textContent = t; };
+const fail = (e) => {
+  if (boot) { boot.classList.add('err'); boot.classList.remove('hide'); }
+  if (detail) detail.textContent = '加载失败：' + (e && e.message ? e.message : e) + '（点击页面重试）';
+  document.body.addEventListener('click', () => location.reload(), { once: true });
+};
+
+const useAccel = /(^|\.)github\.io$/i.test(location.hostname)
+  || new URLSearchParams(location.search).has('accel');
+
+async function probe(base) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 6000);
+  try {
+    const res = await fetch(base + ASSETS.js, { cache: 'no-store', signal: ctl.signal });
+    if (res.ok || res.status === 206) { try { await res.body?.cancel(); } catch (_) {} return true; }
+    return false;
+  } catch (_) { return false; } finally { clearTimeout(timer); }
+}
+
+async function pickBase() {
+  if (!useAccel) return sameOrigin;
+  for (const p of PROXIES) {
+    say('测速 ' + new URL(p).host);
+    if (await probe(p)) return p;
+  }
+  say('加速站不可用，回退同源');
+  return sameOrigin;
+}
+
+async function loadCss(base) {
+  const res = await fetch(base + ASSETS.css, { cache: 'no-store' });
+  if (!res.ok) throw new Error('CSS ' + res.status);
+  let css = await res.text();
+  const dir = base + ASSETS.css.slice(0, ASSETS.css.lastIndexOf('/') + 1);
+  css = css.replace(/url\(\s*(['"]?)([^)'"]+)\1\s*\)/g, (m, q, u) => {
+    if (/^(data:|https?:|\/\/|#)/i.test(u)) return m;
+    const clean = u.replace(/^\.\//, '').replace(/^\//, '');
+    return `url("${dir}${clean}")`;
+  });
+  const style = document.createElement('style');
+  style.textContent = css;
+  document.head.appendChild(style);
+}
+
+async function loadJs(base) {
+  const res = await fetch(base + ASSETS.js, { cache: 'no-store' });
+  if (!res.ok) throw new Error('JS ' + res.status);
+  const code = await res.text();
+  const blob = new Blob([code], { type: 'text/javascript' });
+  const url = URL.createObjectURL(blob);
+  window.__ASSET_ROOT__ = base;
+  try {
+    await import(url);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+(async () => {
+  try {
+    const base = await pickBase();
+    say(base === sameOrigin ? '同源加载' : '加速线路 ' + new URL(base).host);
+    await loadCss(base);
+    await loadJs(base);
+    if (boot) boot.classList.add('hide');
+  } catch (e) {
+    console.error('[boot]', e);
+    fail(e);
+  }
+})();
+</script>
+</body>
+</html>
