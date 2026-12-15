@@ -575,6 +575,77 @@ window.__engineLog = () => (window.__E ? window.__E.Log() : '');
   });
   document.body.appendChild(zoom);
 
+  /* ---------- 自适应画质：按实测帧率调节渲染像素比 ---------- */
+  var PR_KEY = 'hw_mobile_pixel_ratio';
+  var PR_STEPS = [0.6, 0.75, 1, 1.25, 1.5, 2];
+  var prIdx = -1;
+  var qualityApplied = false;
+
+  function capIdx() {
+    var cap = Math.min(window.devicePixelRatio || 1, 2);
+    var i = 0;
+    for (var k = 0; k < PR_STEPS.length; k++) if (PR_STEPS[k] <= cap + 1e-6) i = k;
+    return i;
+  }
+
+  function rendererOf() {
+    var h = getHw();
+    var r = h && h.app && h.app.renderer;
+    return r && typeof r.setPixelRatio === 'function' ? r : null;
+  }
+
+  function applyRatio(idx) {
+    var r = rendererOf();
+    var pr = PR_STEPS[idx];
+    if (r) { try { r.setPixelRatio(pr); } catch (e) { } }
+    try { localStorage.setItem(PR_KEY, String(pr)); } catch (e) { }
+    prIdx = idx;
+    document.documentElement.setAttribute('data-hw-pixel-ratio', pr.toFixed(2));
+    return pr;
+  }
+
+  function startIdx() {
+    var saved = null;
+    try { saved = parseFloat(localStorage.getItem(PR_KEY) || ''); } catch (e) { }
+    var cap = capIdx();
+    if (saved === saved && saved > 0) {
+      for (var k = 0; k < PR_STEPS.length; k++) if (PR_STEPS[k] >= saved - 1e-6) return Math.min(k, cap);
+    }
+    /* 默认：高分屏手机不超过 1.5，兼顾清晰与帧率 */
+    var def = Math.min(window.devicePixelRatio || 1, 1.5);
+    for (var j = 0; j < PR_STEPS.length; j++) if (PR_STEPS[j] >= def - 1e-6) return Math.min(j, cap);
+    return cap;
+  }
+
+  /* 帧率采样：低于 24fps 降一档，连续 3 次高于 52fps 升一档 */
+  var frames = 0;
+  var sampleAt = 0;
+  var fastTicks = 0;
+  function tick() {
+    frames++;
+    var now = (window.performance || Date).now();
+    if (!sampleAt) { sampleAt = now; requestAnimationFrame(tick); return; }
+    if (now - sampleAt >= 1000) {
+      var fps = frames * 1000 / (now - sampleAt);
+      frames = 0;
+      sampleAt = now;
+      var cap = capIdx();
+      if (prIdx < 0) prIdx = startIdx();
+      if (!document.hidden && canPlay()) {
+        if (fps < 24 && prIdx > 0) {
+          fastTicks = 0;
+          applyRatio(prIdx - 1);
+        } else if (fps > 52 && prIdx < cap) {
+          if (++fastTicks >= 3) { fastTicks = 0; applyRatio(prIdx + 1); }
+        } else {
+          fastTicks = 0;
+        }
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
   /* ---------- 提示条 ---------- */
   var hint = document.createElement('div');
   hint.id = 'hw-hint';
@@ -586,6 +657,10 @@ window.__engineLog = () => (window.__E ? window.__E.Log() : '');
   setInterval(function () {
     var root = document.documentElement;
     if (canPlay()) root.classList.add('hw-inworld'); else root.classList.remove('hw-inworld');
+    if (!qualityApplied && root.classList.contains('hw-inworld') && rendererOf()) {
+      qualityApplied = true;
+      applyRatio(startIdx());
+    }
   }, 400);
 
   /* ---------- 阻止移动端双击缩放 / 长按菜单 / 滚动 ---------- */
