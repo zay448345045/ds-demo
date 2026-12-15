@@ -183,12 +183,18 @@ window.__engineLog = () => (window.__E ? window.__E.Log() : '');
     const builder = accelerated
       ? dotnet.withModuleConfig({
           locateFile: (path) => fwUrl(path),
-          loadBootResource: (type, name) => {
-            if (!/\.(wasm|dat|pdb|blat)$/i.test(name)) return undefined;
-            return fetch(fwUrl(name), { cache: 'force-cache' }).then((r) => {
+          loadBootResource: async (type, name) => {
+            if (!accelerated || type === 'configuration') return undefined;
+            const ctl = new AbortController();
+            const timer = setTimeout(() => ctl.abort(), 25000);
+            try {
+              const r = await fetch(fwUrl(name), { cache: 'force-cache', signal: ctl.signal });
               if (!r.ok) throw new Error(name + ' HTTP ' + r.status);
-              return r.arrayBuffer();
-            });
+              return await r.arrayBuffer();
+            } catch (e) {
+              console.log('[accel-miss]', type, name, String((e && e.message) || e).slice(0, 90));
+              return undefined;
+            } finally { clearTimeout(timer); }
           },
         })
       : dotnet;
