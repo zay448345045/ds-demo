@@ -120,17 +120,23 @@ function wantAccel() {
 async function pickMirror() {
   const probe = async (base) => {
     const ctl = new AbortController();
-    const t = setTimeout(() => ctl.abort(), 8000);
+    const t = setTimeout(() => ctl.abort(), 12000);
     try {
-      const r = await fetch(base + '_framework/dotnet.js', { signal: ctl.signal, cache: 'force-cache' });
+      const t0 = performance.now();
+      const r = await fetch(base + '_framework/dotnet.native.wasm', {
+        signal: ctl.signal, cache: 'force-cache', headers: { Range: 'bytes=0-262143' },
+      });
       if (!r.ok) throw new Error('HTTP ' + r.status);
-      const txt = await r.text();
-      if (txt.length < 5000) throw new Error('truncated ' + txt.length);
-      console.log('[accel]', base, txt.length);
-      return { base, txt };
+      const buf = await r.arrayBuffer();
+      const ms = Math.max(1, performance.now() - t0);
+      if (buf.byteLength < 1000) throw new Error('too small');
+      return { base, kbps: Math.round(buf.byteLength / ms * 1000 / 1024) };
     } finally { clearTimeout(t); }
   };
-  try { return await Promise.any(MIRRORS.map(probe)); } catch { return null; }
+  const res = await Promise.allSettled(MIRRORS.map(probe));
+  const ok = res.filter((r) => r.status === 'fulfilled').map((r) => r.value).sort((a, b) => b.kbps - a.kbps);
+  console.log('[accel]', JSON.stringify(ok));
+  return ok.length ? ok[0] : null;
 }
 
 function fwUrl(p) {
