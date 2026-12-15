@@ -175,10 +175,17 @@ function fwUrl(p) {
   return assetRoot + '_framework/' + rel;
 }
 
+function patchClient(srcText) {
+  const anchor = 't.camera.wheelStepPixels)';
+  const hook = ',window.__hw={input:this.input,rig:this.rig,model:this.model,app:this}';
+  if (srcText.indexOf(anchor) < 0) { console.warn('[hw-mobile] client hook anchor missing'); return srcText; }
+  return srcText.replace(anchor, anchor + hook);
+}
+
 async function loadClient() {
   const res = await fetch(assetRoot + 'assets/index-tRLONO0W.js', { cache: 'no-store' });
   if (!res.ok) throw new Error('client script HTTP ' + res.status);
-  const code = await res.text();
+  const code = patchClient(await res.text());
   const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
   try { await import(url); } finally { setTimeout(() => URL.revokeObjectURL(url), 60000); }
 }
@@ -243,7 +250,359 @@ window.__engineLog = () => (window.__E ? window.__E.Log() : '');
     boot.classList.add('hide');
     autoLogin();
     window.__booted = true;
+    window.__hwMobileReady = true;
   } catch (e) { fail(e); }
+})();
+</script>
+<style id="hw-touch-style">
+  html.hw-touch, html.hw-touch body {
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    background: #0b0d10;
+  }
+  html.hw-touch .world canvas { touch-action: none; }
+
+  #hw-stick {
+    position: fixed;
+    left: 12px;
+    bottom: calc(170px + env(safe-area-inset-bottom, 0px));
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(10, 14, 20, 0.30);
+    border: 2px solid rgba(214, 228, 244, 0.30);
+    z-index: 70;
+    touch-action: none;
+    display: none;
+  }
+  #hw-stick .hw-knob {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 -28px;
+    border-radius: 50%;
+    background: rgba(206, 226, 250, 0.45);
+    border: 2px solid rgba(255, 255, 255, 0.65);
+    transition: transform 60ms linear;
+  }
+  html.hw-touch.hw-inworld #hw-stick { display: block; }
+
+  #hw-zoom {
+    position: fixed;
+    right: 12px;
+    bottom: calc(176px + env(safe-area-inset-bottom, 0px));
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 70;
+  }
+  html.hw-touch.hw-inworld #hw-zoom { display: flex; }
+  #hw-zoom button {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(12, 18, 26, 0.55);
+    color: #e2ebf5;
+    font: 600 22px/1 system-ui, sans-serif;
+    touch-action: none;
+  }
+  #hw-zoom button:active { background: rgba(40, 60, 84, 0.8); }
+
+  #hw-hint {
+    position: fixed;
+    left: 50%;
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    transform: translateX(-50%);
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(10, 14, 20, 0.55);
+    color: #cfe0f2;
+    font: 12px/1.4 system-ui, sans-serif;
+    z-index: 71;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 500ms ease;
+    display: none;
+  }
+  html.hw-touch.hw-inworld #hw-hint { display: block; }
+  #hw-hint.hide { opacity: 0; }
+
+  /* 触摸设备下放大可点区域与重排底部面板，给摇杆留出空间 */
+  /* 技能槽整体等比放大：视觉与命中区域同步变大，且不破坏原有布局 */
+  html.hw-touch.hw-inworld .weave-bar {
+    transform: translateY(-14px) scale(1.8);
+    transform-origin: 50% 50%;
+  }
+  html.hw-touch.hw-inworld .chat-pane {
+    left: 8px !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: calc(66px + env(safe-area-inset-bottom, 0px)) !important;
+    width: min(214px, 55vw) !important;
+    max-width: 214px !important;
+    max-height: 92px !important;
+    overflow: hidden !important;
+  }
+  html.hw-touch.hw-inworld .chat-pane textarea,
+  html.hw-touch.hw-inworld .chat-pane input {
+    font-size: 13px;
+    padding: 6px 8px;
+  }
+  /* 横屏：摇杆与缩放下移，避免占用视野中央 */
+  @media (orientation: landscape) {
+    html.hw-touch.hw-inworld #hw-stick {
+      width: 104px;
+      height: 104px;
+      left: 10px;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+    html.hw-touch.hw-inworld #hw-zoom {
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+    html.hw-touch.hw-inworld .chat-pane {
+      bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+      left: 128px !important;
+      top: auto !important;
+      max-height: 84px !important;
+    }
+    html.hw-touch.hw-inworld .weave-bar {
+      transform: translateY(0) scale(1.2);
+    }
+  }
+</style>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var isTouch = window.matchMedia('(pointer: coarse)').matches ||
+                (navigator.maxTouchPoints || 0) > 0 ||
+                params.has('touch');
+  if (!isTouch) return;
+  document.documentElement.classList.add('hw-touch');
+
+  var MOVE_CODES = ['KeyW', 'KeyS', 'KeyA', 'KeyD'];
+  var hw = null;
+  var warned = false;
+
+  function getHw() {
+    if (hw && hw.input && hw.rig) return hw;
+    if (window.__hw) { hw = window.__hw; return hw; }
+    return null;
+  }
+
+  function inputReady() {
+    var h = getHw();
+    if (!h || !h.input || !h.input.down) {
+      if (!warned) { warned = true; console.warn('[hw-mobile] __hw input not ready'); }
+      return null;
+    }
+    return h;
+  }
+
+  function setKey(code, on) {
+    var h = inputReady();
+    if (!h) return;
+    try {
+      if (on) h.input.down.add(code); else h.input.down.delete(code);
+    } catch (e) { }
+  }
+
+  function clearMove() { MOVE_CODES.forEach(function (c) { setKey(c, false); }); }
+
+  /* 相机：等距模式直接改 yaw，第三人称模式走 orbit */
+  function canPlay() {
+    var h = getHw();
+    if (!h) return false;
+    try {
+      if (typeof h.input.enabled === 'function' && !h.input.enabled()) return false;
+    } catch (e) { }
+    return true;
+  }
+
+  function rotate(dx, dy) {
+    var h = getHw();
+    if (!h || !h.rig) return;
+    if (!canPlay()) return;
+    var rig = h.rig;
+    try {
+      if (rig.mode === 'isometric') {
+        var inv = rig.settings && rig.settings.invert ? -1 : 1;
+        rig.yaw -= dx * 0.012 * inv;
+      } else {
+        rig.orbit(dx * 1.25, dy * 1.25);
+      }
+    } catch (e) { }
+  }
+
+  var canvasEl = null;
+  function surface() {
+    if (canvasEl && canvasEl.isConnected) return canvasEl;
+    canvasEl = document.querySelector('.world canvas') || document.querySelector('canvas');
+    return canvasEl;
+  }
+
+  /* ---------- 虚拟摇杆 ---------- */
+  var stick = document.createElement('div');
+  stick.id = 'hw-stick';
+  var knob = document.createElement('div');
+  knob.className = 'hw-knob';
+  stick.appendChild(knob);
+  document.body.appendChild(stick);
+
+  var stickId = null;
+  function stickPos(ev) {
+    if (!canPlay()) { knob.style.transform = 'translate(0px,0px)'; return; }
+    var r = stick.getBoundingClientRect();
+    var dx = ev.clientX - (r.left + r.width / 2);
+    var dy = ev.clientY - (r.top + r.height / 2);
+    var radius = r.width / 2;
+    var len = Math.hypot(dx, dy) || 1;
+    var clamped = Math.min(len, radius);
+    var nx = (dx / len) * (clamped / radius);
+    var ny = (dy / len) * (clamped / radius);
+    var t = 0.3;
+    setKey('KeyW', ny < -t);
+    setKey('KeyS', ny > t);
+    setKey('KeyA', nx < -t);
+    setKey('KeyD', nx > t);
+    knob.style.transform = 'translate(' + (nx * radius * 0.6).toFixed(1) + 'px,' + (ny * radius * 0.6).toFixed(1) + 'px)';
+  }
+  stick.addEventListener('pointerdown', function (ev) {
+    ev.preventDefault();
+    ev.stopPropagation();
+    stickId = ev.pointerId;
+    try { stick.setPointerCapture(ev.pointerId); } catch (e) { }
+    stickPos(ev);
+  });
+  stick.addEventListener('pointermove', function (ev) {
+    if (stickId !== ev.pointerId) return;
+    ev.preventDefault();
+    stickPos(ev);
+  });
+  function stickEnd(ev) {
+    if (stickId !== ev.pointerId) return;
+    stickId = null;
+    knob.style.transform = 'translate(0px,0px)';
+    clearMove();
+  }
+  stick.addEventListener('pointerup', stickEnd);
+  stick.addEventListener('pointercancel', stickEnd);
+
+  /* ---------- 视角拖动 / 点地 / 捏合缩放 ---------- */
+  var pointers = new Map();
+  var dragStart = null;
+  var lastPinch = 0;
+  var moved = 0;
+
+  function dist2() {
+    var arr = Array.from(pointers.values());
+    if (arr.length < 2) return 0;
+    return Math.hypot(arr[0].x - arr[1].x, arr[0].y - arr[1].y);
+  }
+
+  document.addEventListener('pointerdown', function (ev) {
+    var el = surface();
+    if (!el || ev.target !== el) return;
+    pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (pointers.size === 1) {
+      dragStart = { x: ev.clientX, y: ev.clientY, t: Date.now() };
+      moved = 0;
+    } else if (pointers.size === 2) {
+      lastPinch = dist2();
+      dragStart = null;
+    }
+  }, true);
+
+  document.addEventListener('pointermove', function (ev) {
+    if (!pointers.has(ev.pointerId)) return;
+    var prev = pointers.get(ev.pointerId);
+    var dx = ev.clientX - prev.x;
+    var dy = ev.clientY - prev.y;
+    pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+
+    if (pointers.size === 1) {
+      var h = getHw();
+      if (!h || !h.rig) return;
+      moved += Math.abs(dx) + Math.abs(dy);
+      if (moved > 6) { rotate(dx, dy); }
+    } else if (pointers.size === 2) {
+      var d = dist2();
+      if (lastPinch > 0 && Math.abs(d - lastPinch) > 34) {
+        var h2 = getHw();
+        var step = d > lastPinch ? 1 : -1;
+        if (h2 && h2.rig) { try { h2.rig.zoom(step); } catch (e) { } }
+        lastPinch = d;
+      }
+    }
+  }, true);
+
+  function pointerEnd(ev) {
+    if (!pointers.has(ev.pointerId)) return;
+    var wasSingle = pointers.size === 1;
+    pointers.delete(ev.pointerId);
+    if (wasSingle && dragStart && Date.now() - dragStart.t < 350 && moved <= 10 && canPlay()) {
+      var h = getHw();
+      var el = surface();
+      if (h && el && h.input && h.input.handlers && h.input.handlers.click) {
+        var r = el.getBoundingClientRect();
+        try { h.input.handlers.click(ev.clientX - r.left, ev.clientY - r.top); } catch (e) { }
+      }
+    }
+    if (pointers.size === 0) { dragStart = null; lastPinch = 0; }
+  }
+  document.addEventListener('pointerup', pointerEnd, true);
+  document.addEventListener('pointercancel', pointerEnd, true);
+
+  /* ---------- 缩放按钮 ---------- */
+  var zoom = document.createElement('div');
+  zoom.id = 'hw-zoom';
+  [['+', 1], ['-', -1]].forEach(function (pair) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = pair[0];
+    b.setAttribute('aria-label', pair[1] > 0 ? 'zoom in' : 'zoom out');
+    b.addEventListener('pointerdown', function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      var h = getHw();
+      if (h && h.rig) { try { h.rig.zoom(pair[1]); } catch (e) { } }
+    });
+    zoom.appendChild(b);
+  });
+  document.body.appendChild(zoom);
+
+  /* ---------- 提示条 ---------- */
+  var hint = document.createElement('div');
+  hint.id = 'hw-hint';
+  hint.textContent = '左摇杆移动 · 拖动屏幕转视角 · 双指或 +- 缩放';
+  document.body.appendChild(hint);
+  setTimeout(function () { hint.classList.add('hide'); }, 6000);
+
+  /* 仅在真正进入世界后才显示触控 UI，避免遮挡角色选择界面 */
+  setInterval(function () {
+    var root = document.documentElement;
+    if (canPlay()) root.classList.add('hw-inworld'); else root.classList.remove('hw-inworld');
+  }, 400);
+
+  /* ---------- 阻止移动端双击缩放 / 长按菜单 / 滚动 ---------- */
+  var lastTouch = 0;
+  document.addEventListener('touchend', function (ev) {
+    var now = Date.now();
+    if (now - lastTouch < 300) ev.preventDefault();
+    lastTouch = now;
+  }, { passive: false });
+  document.addEventListener('gesturestart', function (ev) { ev.preventDefault(); }, { passive: false });
+  document.addEventListener('contextmenu', function (ev) {
+    if (ev.target && surface() === ev.target) ev.preventDefault();
+  });
+
+  window.addEventListener('blur', clearMove);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) clearMove(); });
+  console.log('[hw-mobile] touch layer installed');
 })();
 </script>
 </body>
