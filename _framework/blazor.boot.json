@@ -1,0 +1,566 @@
+{
+  "mainAssemblyName": "HollowWake.Wasm.dll",
+  "resources": {
+    "hash": "sha256-Bi7yw06SwaOb1mvvOhRBSo5VSShoejqo/3xNT50Rv9g=",
+    "jsModuleNative": {
+      "dotnet.native.js": "sha256-RJSaznnQfs61QDjr6yYHhnUwleZQ+VUSj2Luj18u2rA="
+    },
+    "jsModuleRuntime": {
+      "dotnet.runtime.js": "sha256-nam8JTYKjhMKOTg6+FlihYP6JpWPGe3jjM9fiUFWzhY="
+    },
+    "wasmNative": {
+      "dotnet.native.wasm": "sha256-YKs/2LLN3VfjSJWDzjBm7LvbKX1gZiknTIOqCrAHLuU="
+    },
+    "wasmSymbols": {
+      "dotnet.native.js.symbols": "sha256-TUGNlmd+W3hnvNLcr8op1YKi65VaojkZzTVAAUwCyeY="
+    },
+    "assembly": {
+      "Microsoft.Extensions.DependencyInjection.Abstractions.wasm": "sha256-NICKEw2hjoBhl1lvxOBh8cxOIN8kkrGHz3pvV1eLLbY=",
+      "Microsoft.Extensions.Logging.Abstractions.wasm": "sha256-glWux6/5FFNJxVrbRPQ/PhLriEkSd3TllLfjmvZbpKw=",
+      "YamlDotNet.wasm": "sha256-RWsoO67Ps7w2tUk+4Uf3xcrqZ4zZDBBxsUj5KyAiZJI=",
+      "Microsoft.CSharp.wasm": "sha256-Uadhh9ejd0eod083HcpwnJ3OpcrMgcP88Vyftm5/ZkA=",
+      "Microsoft.VisualBasic.Core.wasm": "sha256-SBz1WgEN4UGzdrCKxLUaNAY5S7cs6RLZTuFDdPkMS6g=",
+      "Microsoft.VisualBasic.wasm": "sha256-GWWO9YY5BhSXDF/4kKQ6mS6AUpTQDRYxh8SJehKh8YA=",
+      "Microsoft.Win32.Primitives.wasm": "sha256-gODqpsiy/Wnhv/2besgY1gN63Kl7Ud0qgBnNBYL9ztk=",
+      "Microsoft.Win32.Registry.wasm": "sha256-SYbOUq7Ft94cDoFgxDjUL9s2E4zlX0CTcu9VK8pKu3g=",
+      "System.AppContext.wasm": "sha256-1nocZKeDtUj1YIhiSQKS27v8q6liG1hOZbPjOK7P7mk=",
+      "System.Buffers.wasm": "sha256-TN28G4d2khyh0XuD1szrBKh00gODG1aIFDoPhGQIY3Y=",
+      "System.Collections.Concurrent.wasm": "sha256-hp2Ny1WBRa1G4JfFdo96ymYi/YCKQPNOIxBU8aZPsm8=",
+      "System.Collections.Immutable.wasm": "sha256-QktZEfnav5S1R7yJ/aw8k5b94gFy7C5uR00frURrc7M=",
+      "System.Collections.NonGeneric.wasm": "sha256-AKf6Q9WXPtTg0ILNw1IB9XDlW65NdzgyItMysrkRkpE=",
+      "System.Collections.Specialized.wasm": "sha256-GCgfhQWFKecXNOBoSSvMXIyG5DHFu8Dmghi9Aa/BOiU=",
+      "System.Collections.wasm": "sha256-gZiDpLqT7pCUabR0Lqytig6Uft8FdryUXB9vNwYJ3qQ=",
+      "System.ComponentModel.Annotations.wasm": "sha256-fXj31cYsjDPdaugBDwCn0vc56zk0fCrR3mBBA8qi1xs=",
+      "System.ComponentModel.DataAnnotations.wasm": "sha256-Rh50n48S1SUMsg3bWPym59G00MSrvV9ERXKDQ0/A+uk=",
+      "System.ComponentModel.EventBasedAsync.wasm": "sha256-epUcuet5lKP/O6qKB9I/8hyKSAQRgTdXWiLfrhLS3dc=",
+      "System.ComponentModel.Primitives.wasm": "sha256-egZl3+4Mg2YvRylJLfIH/IxtGppq+VUBruQoW56dunE=",
+      "System.ComponentModel.TypeConverter.wasm": "sha256-XpoB4xqd5tgZgnN9wDOGOogInX+0VmnQIC3lhb4zd4o=",
+      "System.ComponentModel.wasm": "sha256-8jCrR7yMPLvzS9MyDVDYb/UJjtPmdZpsnYd802a8tYs=",
+      "System.Configuration.wasm": "sha256-rp6FxF00NUKfR+3/hNyzlYo641fU1pKsN4SVwUDnoAI=",
+      "System.Console.wasm": "sha256-IrK+qInel/LtSEDHDZEcdUgjIGUJ9pDO3ahf2bU9kzA=",
+      "System.Core.wasm": "sha256-ZsYKSXOyEcgEJyzdRAzvB1Xsy6uGMHytGoq9pZpgSag=",
+      "System.Data.Common.wasm": "sha256-cJ1Kz840djb8pUon/E1XdRbmz/x5uwCGP9vNZdTWMGU=",
+      "System.Data.DataSetExtensions.wasm": "sha256-4MKP114LJx40ylJqc6RyWCrZjNh7u4hDlJTEzahne/Y=",
+      "System.Data.wasm": "sha256-s2lgjSzeh+XYG6Qh4YZxbrOam9fYsNc04ynAkB4R42k=",
+      "System.Diagnostics.Contracts.wasm": "sha256-vrCM+vLlfyetUANwGHfQE7A/f2MMoPTZUXKDP+qGNbQ=",
+      "System.Diagnostics.Debug.wasm": "sha256-349ZnEbmfYDd+OC/k6vTM7w+qL80X+LVtinJ8o9bVps=",
+      "System.Diagnostics.DiagnosticSource.wasm": "sha256-i5WI/tU+K9RiaDWyaCM1zb0kAxnOfYBfzNHMGkETKnQ=",
+      "System.Diagnostics.FileVersionInfo.wasm": "sha256-dH/P3dAK/Uq8H6Z9nno+YOSoVIRQR702arxn+YvB3cc=",
+      "System.Diagnostics.Process.wasm": "sha256-hJfDlOsDX0I1JRN8vsD8T67w0XSR9BuTMEMvSMpz2K4=",
+      "System.Diagnostics.StackTrace.wasm": "sha256-tDYqzonSg+uRPKN0ZQcFYWSxBjQJwgEO8KJsLFe1RUg=",
+      "System.Diagnostics.TextWriterTraceListener.wasm": "sha256-HvslVThYTEmdEBn54MQNiLYPN+mmMw23Oof+Yu7hq6M=",
+      "System.Diagnostics.Tools.wasm": "sha256-8TTnuDfyvbySzuGGoqYv1Va9aqbvAaLrVGtaBKHMXeU=",
+      "System.Diagnostics.TraceSource.wasm": "sha256-KIwbOlv5pvf729BARcSAtOwZBnNDRnKrL9fuVqRDVO8=",
+      "System.Diagnostics.Tracing.wasm": "sha256-h15RtNo3FmRZbZD8oFQioFrrV+7HAWhJ0P8lMkb/LF4=",
+      "System.Drawing.Primitives.wasm": "sha256-LO/+7UQNn9I9CFNqbMjfDSTWWrjwtzSLNzMq+zJW8/M=",
+      "System.Drawing.wasm": "sha256-rB20450nsdBiYxRtiIaLI7focj5aAbCanKINwozj0fs=",
+      "System.Dynamic.Runtime.wasm": "sha256-XBdcz50OKu+5w3KV95scb2B42BnoJjgic7WLzWSfn34=",
+      "System.Formats.Asn1.wasm": "sha256-Juxlol6Tq49ykXZfhrvMLKttVS3Gd8qNU6nHiCSyYP4=",
+      "System.Formats.Tar.wasm": "sha256-Zc9N+QBRyvq3iHKBmMnkZHz1dbazenzw9xBVLcM/i2k=",
+      "System.Globalization.Calendars.wasm": "sha256-/DwZPN4eOfmhBYfRd6gslCwDQDcuZMmmYJd3N4XcRHA=",
+      "System.Globalization.Extensions.wasm": "sha256-tkpQMYbdEuUK2MGZbsz4ftJDy/KhJMFHEre/bUhsDGI=",
+      "System.Globalization.wasm": "sha256-d7qSPkvzkieag/cj5hobd7/0yddhUPT52yX1nIdhDnE=",
+      "System.IO.Compression.Brotli.wasm": "sha256-yB98K8Wztq3m+e38lD1thT6TIEObeAHtC8zcUnVy9uI=",
+      "System.IO.Compression.FileSystem.wasm": "sha256-C7qqOKTKxlKKemXAHJMrpOf13izPRiScfoPPUJLAGCg=",
+      "System.IO.Compression.ZipFile.wasm": "sha256-J5rXGKhBOmggm5fyKI0Jc14xzLCIUXWFOR/pdhGBGMc=",
+      "System.IO.Compression.wasm": "sha256-TGzP5drD1ACI1jeYDT3ptnF3CVP/2wHS1mWu+sAA5B8=",
+      "System.IO.FileSystem.AccessControl.wasm": "sha256-Z4T3r7BBMMXtyqGXBJ2h5uK3d/rhFCiCssOGxDDoyPU=",
+      "System.IO.FileSystem.DriveInfo.wasm": "sha256-WNqZHb3/fy08bmk5jukofq49lmmhbXB1i1ZOQxeIV0I=",
+      "System.IO.FileSystem.Primitives.wasm": "sha256-tpr1HuGZOj7mZyOoOOQDk2Sk+TVtGyYmUIGgO4gFnfY=",
+      "System.IO.FileSystem.Watcher.wasm": "sha256-1KC5cMPAD6QWY1AnFlsyqdZBdFf8MkpmEjtjM6UnaIE=",
+      "System.IO.FileSystem.wasm": "sha256-DAUWh6VAbaksdgYzJbr9CzZpieFNJUl40B67uT7CKKk=",
+      "System.IO.IsolatedStorage.wasm": "sha256-SYi7seUrYkHGcyVkppQ+iY1Um92Rz488ZO/24NvQGog=",
+      "System.IO.MemoryMappedFiles.wasm": "sha256-n3DFMG/HZ5scPHpqLYg1JI+926Ddch+lfjBT/fuprdg=",
+      "System.IO.Pipes.AccessControl.wasm": "sha256-K32XCAdhXIpGbXTaM0Bp06gE/XzlavDwvitlF4adUW8=",
+      "System.IO.Pipes.wasm": "sha256-zYUefBea19uu0j9MMriSJssSfvrpqaG3rANaFAIRJDM=",
+      "System.IO.UnmanagedMemoryStream.wasm": "sha256-es/+yuX9UuUWYCf60QQ0giCqH8iIb1Kf8dba3FVIB/M=",
+      "System.IO.wasm": "sha256-/mc8LC23TECNkILtuTAYK+4cgoThgCDiqj47uSYvJ9s=",
+      "System.Linq.Expressions.wasm": "sha256-IDiPMmdAcBn4/ra/xJJYzlLAu/W5GqLGKU/kcuOdiQM=",
+      "System.Linq.Parallel.wasm": "sha256-ptqC2FGuwDAFEN3eO2ytVNp+bTcfEl6XWTrsXMYvwQI=",
+      "System.Linq.Queryable.wasm": "sha256-NG85jSBn6I+MAacQex7M+yUOl4odbuq6FADceSnJTUk=",
+      "System.Linq.wasm": "sha256-02nekdXgnuQmMXxvi8LOQr7vSvk/x87GJTwL+1xGwBo=",
+      "System.Memory.wasm": "sha256-sH0LCd3Pu+jtYgSfsGoSqCG9+mX8UF4bst8+GJoOxRw=",
+      "System.Net.Http.Json.wasm": "sha256-YC8Q16xvHQzBcfJXF/GoxLZp9aAwbnFAUOgCDphILXA=",
+      "System.Net.Http.wasm": "sha256-PDsfvjAkRDp5X/cIAhBfS/Mlp2XLquj/4as2+UCw88I=",
+      "System.Net.HttpListener.wasm": "sha256-foY5Y+bGa0JpmmkjEIiuYAnvglQ2kdysLiKudK9IdM0=",
+      "System.Net.Mail.wasm": "sha256-ekBzh2IIKjHT1J3B5DeCh3lWjtJx/qmNzypWDtWBhFA=",
+      "System.Net.NameResolution.wasm": "sha256-49qSuLwEGDEJFLeDOGouniW9anRST/O0aDQjTI92P58=",
+      "System.Net.NetworkInformation.wasm": "sha256-rg+A6YQ2QUlTTEZCZp934bwO/M/zoonxn/XyFxduSWA=",
+      "System.Net.Ping.wasm": "sha256-7TZ57YtTC8ELEeq3Vnv1BN55R+nliLPLlptyQlNtL4k=",
+      "System.Net.Primitives.wasm": "sha256-Fz3GC5uDj0XtCbeEGJbIZ/WihP5cqe4VAKXhtVxOKes=",
+      "System.Net.Quic.wasm": "sha256-adZlvsxIeXAFq9GlaCORAQ0lib4lVg9AARauabpZzR8=",
+      "System.Net.Requests.wasm": "sha256-NUwjqQpCIU1qmD2OtzVUV8dENYIVOdrWQ8CQ9pQjqGo=",
+      "System.Net.Security.wasm": "sha256-k0Z7fjEWnyrr0tVMTHY2Og7/Kdpv01HrqT8s8X+eoPI=",
+      "System.Net.ServicePoint.wasm": "sha256-Gnwb40zJ+p8XKpMCOXNDb+8Qe3yw0Fgh1u8ahDu0f5I=",
+      "System.Net.Sockets.wasm": "sha256-xMOuIBlq7STT5VfoI5gPVUqFlcGWa9aa+1c8Mxcyis4=",
+      "System.Net.WebClient.wasm": "sha256-oavhGzJhT8X18xBJIzdkQv80omeFHdP687hNCGlpML0=",
+      "System.Net.WebHeaderCollection.wasm": "sha256-siAygXJKc/r38inqqnV9Sawl/sxibAWLZ/fKnlXyJlU=",
+      "System.Net.WebProxy.wasm": "sha256-N108QLXtWj+NWw/1R+dDp2kuRMH91cqCm7sWQmfDZFk=",
+      "System.Net.WebSockets.Client.wasm": "sha256-VdBs+VwHu65mEW1W4Ftgkg6MXoJoW+c5GR6CL7VfQJ8=",
+      "System.Net.WebSockets.wasm": "sha256-ha2p8xtvFvWUqz1ULfoHulywkUZ4Bdj1dCF1Y5KaaNU=",
+      "System.Net.wasm": "sha256-08bq+775NnhzhxPpiRItv1kV1Ht0MEK2C0C6S1sEGCY=",
+      "System.Numerics.Vectors.wasm": "sha256-eR9a3kL5g/JAy7FZmPpKnUJ1cacp51vze+czwjD7ncs=",
+      "System.Numerics.wasm": "sha256-tQYTy2Xrr4SJ68BgujZW2K8rAT5CIjBAqjtguTx4CUE=",
+      "System.ObjectModel.wasm": "sha256-kJYkyall7T+7zKadZpefEMq4BSkStTj0aNQomc10NYY=",
+      "System.Private.DataContractSerialization.wasm": "sha256-DeTuyg/lY3RhiFpRSk6yKysyNESA/SVI4hzarGfnXN4=",
+      "System.Private.Uri.wasm": "sha256-YNkeFARPTkWO+gtFd5q2iwgPWfJjY2GeA2kY6IpRk4Y=",
+      "System.Private.Xml.Linq.wasm": "sha256-c9nfmf5I0yy4541lSfIfdSYLyqLY3lqTdOkdmOep5bo=",
+      "System.Private.Xml.wasm": "sha256-Ao1y45XFPqWiiK/tFvdzIZ1bJ/Oe/GM2eG6qDwCXIIw=",
+      "System.Reflection.DispatchProxy.wasm": "sha256-7OqnFhjRrTP76xf76O0sSWXaByNDWqLyRe+FpMA60dg=",
+      "System.Reflection.Emit.ILGeneration.wasm": "sha256-RDS9CCiCfuPduoJ34HamplxdCe3TvfBsuhlMh+diRkk=",
+      "System.Reflection.Emit.Lightweight.wasm": "sha256-KiIJ9n6Cb3lR3h2wGTDsFoCEbp/ohB6RG2sSzGxhPN8=",
+      "System.Reflection.Emit.wasm": "sha256-keglWAG1St9vhGg667m0FoR0iKn8aJixSi7W9ngVlhU=",
+      "System.Reflection.Extensions.wasm": "sha256-oNiclfOguH4NaN1+SQJaN3W32cpuL63WwCs5roqglrA=",
+      "System.Reflection.Metadata.wasm": "sha256-p9DsRuAWHZpQryFGzBRgcd1DFlvt2DEkJId/b1lUs2I=",
+      "System.Reflection.Primitives.wasm": "sha256-9kikzlVPNg56ZptLJLLiB7vHLA3HlpQfg9J5Ca8BMtI=",
+      "System.Reflection.TypeExtensions.wasm": "sha256-uIX+oTuvXMyUO2rvf1J1UvS9/1yHZFLN/dTO5GKCUkM=",
+      "System.Reflection.wasm": "sha256-lEZT57OvPktdfbLIp8fQYQMXteB8akLY7j7nsSgvZiE=",
+      "System.Resources.Reader.wasm": "sha256-HcchD1OwRdpm+gWR9S8JRvKevWu6CpB6c56qZNtU94A=",
+      "System.Resources.ResourceManager.wasm": "sha256-ayerJuQHnbboFY5rT3YaLLQq/ildgU/m13B+a3e9Z40=",
+      "System.Resources.Writer.wasm": "sha256-qBqESAL1Kjg7RRXyeafQsOjBhk+DniBZSuM5SQoZblo=",
+      "System.Runtime.CompilerServices.Unsafe.wasm": "sha256-Q1gXg011Z3DVCTDgtllp+Jj/y3Ypurf8xNSyJEwVhyE=",
+      "System.Runtime.CompilerServices.VisualC.wasm": "sha256-RXaL4fc7ElTYlKxPoGyAezl7pHNYQl1zHNurezCSejM=",
+      "System.Runtime.Extensions.wasm": "sha256-gXpjgBF4Wzs72MRZhmqesV4qrdlGEYBM53JYYHrk5aE=",
+      "System.Runtime.Handles.wasm": "sha256-dQzPGFS8ZS1N+ZFQPaCUJOqfeF8o7UcTwNyoZmiaUCg=",
+      "System.Runtime.InteropServices.JavaScript.wasm": "sha256-gVj9lAHU+hRKDm4LiKsdXCMJxrMRYzcvjZa1Lb7VYD8=",
+      "System.Runtime.InteropServices.RuntimeInformation.wasm": "sha256-dZLozevu83WKfUaX2HEhD8ZIEnTGOaTLuMESKv8PMTc=",
+      "System.Runtime.InteropServices.wasm": "sha256-+ijv/8/bRea00TbzBpizFirpsMfbaRpFApERWe1iODA=",
+      "System.Runtime.Intrinsics.wasm": "sha256-hAZ3yyigH8wVGninEomvLBnx9E5wn/SSG2R5u53SnBw=",
+      "System.Runtime.Loader.wasm": "sha256-R6vt9tgMk0jitpnblbvVno7hWV4jaqWd8xqfs3Id/V8=",
+      "System.Runtime.Numerics.wasm": "sha256-lmc35zMDetYwQ1xJZjka9/xhcKrrgWi8bKEBMspSCL8=",
+      "System.Runtime.Serialization.Formatters.wasm": "sha256-+bwQuPC0VlRr/KhFNJ9FzrThv284dB0n/xDcryG6nPk=",
+      "System.Runtime.Serialization.Json.wasm": "sha256-LCnQPqXAstHFErRuAAmH3rGzyObwVkjFZ/DZTgPLKGY=",
+      "System.Runtime.Serialization.Primitives.wasm": "sha256-0WSfY/Haui8HjNQX0DXRWpJasSR67ftwFgzzL8/yDtQ=",
+      "System.Runtime.Serialization.Xml.wasm": "sha256-nEJcPUSRT080lhzgmhSJOA22jU+OZoNaaZ8edbHcYA8=",
+      "System.Runtime.Serialization.wasm": "sha256-1b2xImnAcW9FuRIwgJY1ruf3K/eVO+FtmnQY1PJWnj8=",
+      "System.Runtime.wasm": "sha256-zrdM+cjnVdkCpcOa3S5QSufYyDR6/jJBZwC2JtBHUAs=",
+      "System.Security.AccessControl.wasm": "sha256-UE0/1uftxfm4hsxfVZLBQfXPLS7+/lHAR/T7QQOnuog=",
+      "System.Security.Claims.wasm": "sha256-2rin2NFw3nuyngQa8lCkqwyQqkUNjEqaRycwecJtcgA=",
+      "System.Security.Cryptography.Algorithms.wasm": "sha256-U8LQhSlAE/qbCZZDPerW9oP6No6erfT4GBJ/p8wyw9o=",
+      "System.Security.Cryptography.Cng.wasm": "sha256-Dv9emG1C1LyuKVMLpvfSxo+MFdfYUizwjFSi+9K70uY=",
+      "System.Security.Cryptography.Csp.wasm": "sha256-A7ZoldzTp29mK95dLQjrkctB23N6lInULsTozWVDB9M=",
+      "System.Security.Cryptography.Encoding.wasm": "sha256-dvVMECEFZcpmlk1cvk0wGjbbsHwlyjDEJrT4025yHD0=",
+      "System.Security.Cryptography.OpenSsl.wasm": "sha256-vIV4Espmo98VVSBRten+C7PWUqr+MGgTe0nl38Kg+8Y=",
+      "System.Security.Cryptography.Primitives.wasm": "sha256-6EVC9k2iLcS+gOTXQtQfsQuz8edMaw7lSFxuiKWj0XU=",
+      "System.Security.Cryptography.X509Certificates.wasm": "sha256-d9MhJ1Z1ljuQxrafy+IN1J5ne/C80fsNfvoYuoMoE8k=",
+      "System.Security.Cryptography.wasm": "sha256-E+wKO/AJ5b47vCHli4b1joXv0j8u1GTBbSRaF7VSBJ0=",
+      "System.Security.Principal.Windows.wasm": "sha256-MZgxaB1DAEKULah9cJ/BUuVwT3n9hHurJo2HoNkKCeY=",
+      "System.Security.Principal.wasm": "sha256-d49n2qORKotSAV8c5QcCzwHqjR5Hep60a8VxkFau+MM=",
+      "System.Security.SecureString.wasm": "sha256-YmsVeP9MdnzX+nCuTINjUK8aAMamps1ozuQ8EptZES4=",
+      "System.Security.wasm": "sha256-BbrbGBtRAbu6VXz8HXDDDOE4xurJ5d1Jotyrm+7AXwk=",
+      "System.ServiceModel.Web.wasm": "sha256-Xn+mPeSbPXvGFJz4gbUqD+bNqgymznLVPnY6rBVcjeY=",
+      "System.ServiceProcess.wasm": "sha256-xCPEaJN4HUtbTjnCTbs/SQXgw0jjCiGRtc8W7RoXmLs=",
+      "System.Text.Encoding.CodePages.wasm": "sha256-RKxD0JxpDE+wVM9XgRJTWJOrO3cY5j+sjB87rDKoBHk=",
+      "System.Text.Encoding.Extensions.wasm": "sha256-sckRBWbY0/x1IP5VajERSulMTnbc1eBrmyWI0161mGc=",
+      "System.Text.Encoding.wasm": "sha256-Wsq2uK1kbcS5Rx8OQ4hqnSkFld0bWvs22/CKxZtaG3o=",
+      "System.Text.Encodings.Web.wasm": "sha256-o6np2+GPPc37Oc+mlv5vfaZQsNjObyfSkp6KL0Tg7pk=",
+      "System.Text.Json.wasm": "sha256-7bgDcdOvxXUt2GWh6n41JbhjOIYMYMR+xdym3/AeKMg=",
+      "System.Text.RegularExpressions.wasm": "sha256-q6LKJmlxogEJNqJwZNeoM4FCyaWKA7uqzD9VYQY06nI=",
+      "System.Threading.Channels.wasm": "sha256-dzLvqISJviasdstLg+JLYIe2FG3fupFL+HFtypxCYqs=",
+      "System.Threading.Overlapped.wasm": "sha256-WCgszWOyUNlmdmjEyCawrYTxqODM1Br7TK5CHRuHZuQ=",
+      "System.Threading.Tasks.Dataflow.wasm": "sha256-Irzu5C+ZYKiJr6IP5ZdZN/+ROJSJpu+x9aZY8muBn+8=",
+      "System.Threading.Tasks.Extensions.wasm": "sha256-LPotnN7TPMRfmjeRlyvuv69AawJouQImc1ldCQUZo7U=",
+      "System.Threading.Tasks.Parallel.wasm": "sha256-Xu8QWJfLh1m5B5o6f3C2nB1Nxrr0CM2dQiJx9qwHxQc=",
+      "System.Threading.Tasks.wasm": "sha256-PSIS6V/Pyi7eJnCUoARry/9RAAN/ziPcM1WILonRTPc=",
+      "System.Threading.Thread.wasm": "sha256-tF1blOwbZAEgjhJeSld4zHrcIBEXcJ0cqVb0crN9Qxw=",
+      "System.Threading.ThreadPool.wasm": "sha256-+51YGMJdEc+oC6dQCEgq4faQbjI8xutTCQNc6RDQw04=",
+      "System.Threading.Timer.wasm": "sha256-mK/lQhE6mh9xrSTZe8MkH6JN86P7OsEO8JhZQZvt+Zc=",
+      "System.Threading.wasm": "sha256-+AqC723lHKQfu7KfETRHYMhw17Lyr3e3zBe91rN4fOU=",
+      "System.Transactions.Local.wasm": "sha256-3Ae9/V5K5H0xOhhdxJecK9OtulVJVA52XtjlmeEAZeE=",
+      "System.Transactions.wasm": "sha256-QqW2MPPJjsh0IovZrStC2+ohTQrejhhUxjcRazKnpyA=",
+      "System.ValueTuple.wasm": "sha256-qN/Xvji8gcoVp+wy6WzH+t/RzeS9RFx6ULM1atKvo7w=",
+      "System.Web.HttpUtility.wasm": "sha256-bWV2xnkb9A0d9Vrr7MHaLEVkdO3FVWpX6rg6XwmVRCM=",
+      "System.Web.wasm": "sha256-yPLQFa+cRTvadbkueZm5D5iXxl93NqZ9B5bqG/mZc+0=",
+      "System.Windows.wasm": "sha256-BFYGn0vLca86cY0//cRQmGYSwwTj8pnz2CXK/MaeD/w=",
+      "System.Xml.Linq.wasm": "sha256-bQe3so+L45ecJqnRHaHbL51BUhlnZgTv5RMeGYVBYsU=",
+      "System.Xml.ReaderWriter.wasm": "sha256-igGiWuYy7j0tC6MqNAmYx3utXRJVOq7g2tvPzPK0t08=",
+      "System.Xml.Serialization.wasm": "sha256-5Kpxl9UaIlUpkLu5TQZ5FAYlMGJXnDKdEKbCE3vu6Jw=",
+      "System.Xml.XDocument.wasm": "sha256-HWbbjEK4Wq57/LACY64uu13ZkAeV1XDyunjXACBQG3M=",
+      "System.Xml.XPath.XDocument.wasm": "sha256-Kzy2/teP/Zzq4DzSxR6+VOVMKLGM1KUn0xeqsxV7Vlw=",
+      "System.Xml.XPath.wasm": "sha256-T+XnFMRS6QgBPQXe0Sm0AcyYMQPxgUpM9gWOS9K7Lis=",
+      "System.Xml.XmlDocument.wasm": "sha256-8i643Bmv66RSUADU20QVsk44h1gN3SJY2fTUA4BmNxo=",
+      "System.Xml.XmlSerializer.wasm": "sha256-6LMMq8P2VmX7SRkdGn8Fhn1n2HJzuiicVOTSjZPwO7c=",
+      "System.Xml.wasm": "sha256-wotRLcEZQSEUJOeJaGm8VIJ2Yn7upzrz/KMaPrjAQ9E=",
+      "System.wasm": "sha256-2dnz1P4nx0omZDVyfghmcQzMyHavstYpaEJcQ4M25XY=",
+      "WindowsBase.wasm": "sha256-OvvMg6Wq2zXE8rpCIWduWwx7Z2DmNb/Rc5MKcnddDzM=",
+      "mscorlib.wasm": "sha256-04e4k5XU8HWGB/dq/2+j84xzzGPflTs0IYWI0OxogVc=",
+      "netstandard.wasm": "sha256-gnGZURPnoSmjXuYNCOJi5tt8qn2LRImWgue1Ru3/TDQ=",
+      "System.Private.CoreLib.wasm": "sha256-6w3jYr0arcp8jnt4aeqh+AmqrLA6q7jl9rQYAwLzE0M=",
+      "HollowWake.Core.wasm": "sha256-rVF/0GImI8iFHvB6iJN7Ppsh2PfwoeJLPHeyhRMQfE0=",
+      "HollowWake.Protocol.wasm": "sha256-0HW4KD4Ljn3f5Fb5ximjLtcJ1auDsSehmknO7jqT8oc=",
+      "HollowWake.Wasm.wasm": "sha256-sFp4G+V/t5GCHbfe0RD8XiYGQXDCrOAkDqQvPkC1W1Y="
+    },
+    "pdb": {
+      "HollowWake.Core.pdb": "sha256-nLHZLicKOAt+J9Qt5GDfIzvKqsaHfTlQ23ZkCJBVFO0=",
+      "HollowWake.Protocol.pdb": "sha256-juRP+hoHSGsvZoliWC3M1de/ycNyyv9Brjl4ivKUSwg=",
+      "HollowWake.Wasm.pdb": "sha256-TlE4CbTwvdrW3vtxW/HNfIwFUy9bMNaK/AblGmaaLts="
+    },
+    "vfs": {
+      "content/core/appearance/appearances.yaml": {
+        "supportFiles/0_appearances.yaml": "sha256-QwfyJD3iS0WdB5OxWA2UhQSCd4l9mHCv2Y/UgevoArs="
+      },
+      "content/core/appearance/fauna.json": {
+        "supportFiles/1_fauna.json": "sha256-FvGsPGVd2CsOSDcx45no1fC2s7yO4KkrW6rWXrmYDoY="
+      },
+      "content/core/appearance/gnashers.json": {
+        "supportFiles/2_gnashers.json": "sha256-gGZ5aAc8QIQpyqRNUJd5YyjryE5PcjIPAnHId6sHycE="
+      },
+      "content/core/appearance/goblinkin.json": {
+        "supportFiles/3_goblinkin.json": "sha256-BQTUbnTA7dmlexEe6mzbxZsg4X1Yjmeqk1NHCcmgOlw="
+      },
+      "content/core/appearance/motion.yaml": {
+        "supportFiles/4_motion.yaml": "sha256-m46OuJFSCTUE1aquVraZ9qydO2SrLso0ryBwrLZCf0Y="
+      },
+      "content/core/appearance/orc-places.json": {
+        "supportFiles/5_orc-places.json": "sha256-b3OZdqhXVyNGvcAK5erFFcxssQ2jYaTus0OsMCz654M="
+      },
+      "content/core/appearance/orcs.json": {
+        "supportFiles/6_orcs.json": "sha256-vmpZQ9uanmzyG6yGO5S0EOQCXtABBHyFUzkg2+y5KCg="
+      },
+      "content/core/appearance/surfaces.yaml": {
+        "supportFiles/7_surfaces.yaml": "sha256-m+Mi2dthapyCBfS7x35d+BRi8MONhl/1+YoCUu3q1fM="
+      },
+      "content/core/appearance/undead.json": {
+        "supportFiles/8_undead.json": "sha256-mzHG9UAVz/ix4Q57wcO8TCh+NpQfrDE6i8ZO7PhMumg="
+      },
+      "content/core/appearance/world.yaml": {
+        "supportFiles/9_world.yaml": "sha256-YAhGEnbvuz3v3kHBddzOg7hBz7ZzYC50vKdI3dfT4/Q="
+      },
+      "content/core/attribute-families.yaml": {
+        "supportFiles/10_attribute-families.yaml": "sha256-+OzaKShVrKGQgVcBhJCfAbtnZRP3V0rMrJotLlUr5V4="
+      },
+      "content/core/attributes.yaml": {
+        "supportFiles/11_attributes.yaml": "sha256-Cs/+7/iazAaKCAQ4hH7I/tJTo8mv/YtA6noHLMcGvMM="
+      },
+      "content/core/combat/attributes-casting.yaml": {
+        "supportFiles/12_attributes-casting.yaml": "sha256-QzI7Z8gI3XlGAjqjWcrEbbakDYdQafbpZcvc4+Gt4mY="
+      },
+      "content/core/combat/attributes-delivery.yaml": {
+        "supportFiles/13_attributes-delivery.yaml": "sha256-4By4/C2Eb7aSL862Bn1ci0YRIkSP46woaGFaVE5DJzw="
+      },
+      "content/core/combat/attributes-minion.yaml": {
+        "supportFiles/14_attributes-minion.yaml": "sha256-PQH7/CcLZxdHsVZNleDzMaQQCAi/KKG5nK1/Mi3XO0w="
+      },
+      "content/core/combat/attributes-physicality.json": {
+        "supportFiles/15_attributes-physicality.json": "sha256-H6BT1wfJsKUmJfoPJdc9NqYPcVmvpUobr+1J3l6acFg="
+      },
+      "content/core/combat/attributes-port.yaml": {
+        "supportFiles/16_attributes-port.yaml": "sha256-/Q7QBusKC0tZPJY+NoBVKqZwnYeLg4ev1TTFfSEh9aM="
+      },
+      "content/core/combat/charges.yaml": {
+        "supportFiles/17_charges.yaml": "sha256-HPNcvcPYO88pkxzKczXLKkcJKjRQE/hhcosgY3Ao8rw="
+      },
+      "content/core/combat/forms-casting.yaml": {
+        "supportFiles/18_forms-casting.yaml": "sha256-5T7iI4UdSpqlcMzSS1a3PlY62h1hc/Jvk4GbKA1CvKk="
+      },
+      "content/core/combat/forms-delivery.yaml": {
+        "supportFiles/19_forms-delivery.yaml": "sha256-0yzwlQ8Fd102PRrFBPCNiL9BV2nJFxIcsXwIBnlJQ5I="
+      },
+      "content/core/combat/forms-shells.yaml": {
+        "supportFiles/20_forms-shells.yaml": "sha256-savnSCCY6WA5whO0YMSik7g0DlJyMufpKxkI/HQ2EQ0="
+      },
+      "content/core/combat/forms-summon.yaml": {
+        "supportFiles/21_forms-summon.yaml": "sha256-lyHWzzr3EUVUbV9BWKRPshka5fygPNpc0bCAN85H3AE="
+      },
+      "content/core/combat/forms.yaml": {
+        "supportFiles/22_forms.yaml": "sha256-8H7Lk5//8lVyQe4vP8bsCyTDZSNZF03PrXqm/TWEpTU="
+      },
+      "content/core/combat/glyphs-affliction.yaml": {
+        "supportFiles/23_glyphs-affliction.yaml": "sha256-BMM2+CqDgy4hRB7PkUYBZ7ndnXj2ce4WrOVHk7qPIpw="
+      },
+      "content/core/combat/glyphs-casting.yaml": {
+        "supportFiles/24_glyphs-casting.yaml": "sha256-RzBcOWVPXwUdUWqUPHtMANE4xrZ85qdudWRroRfKj2g="
+      },
+      "content/core/combat/glyphs-chassis.yaml": {
+        "supportFiles/25_glyphs-chassis.yaml": "sha256-gUUNZejthywiC8Ct9PnXv0suDuxADUlJKEMWptPuueQ="
+      },
+      "content/core/combat/glyphs-delivery.yaml": {
+        "supportFiles/26_glyphs-delivery.yaml": "sha256-ItLQ2NUisFnf1pYefPsmqMjPtLiUu2qBTwZdMWDhd+I="
+      },
+      "content/core/combat/glyphs-minion.yaml": {
+        "supportFiles/27_glyphs-minion.yaml": "sha256-ukcJR4uB6g0Y/LHky5FKxQYnTP3GwQjKFij5KVMFroo="
+      },
+      "content/core/combat/glyphs.yaml": {
+        "supportFiles/28_glyphs.yaml": "sha256-xjs7fp9ADYioJzd9pOpo9UVOhPo+3BZPzOp5BW1SUfc="
+      },
+      "content/core/combat/procs-relays.yaml": {
+        "supportFiles/29_procs-relays.yaml": "sha256-NJYIXsWr5a/KfU7cnj/Koc2m2HzWVIjsUcVfmjC5xKA="
+      },
+      "content/core/combat/procs.yaml": {
+        "supportFiles/30_procs.yaml": "sha256-GeOslYkBBmQX/+Vy4QjinNiVn81YoPTt1nGVhghB/6k="
+      },
+      "content/core/combat/rarities.yaml": {
+        "supportFiles/31_rarities.yaml": "sha256-QtVzAeAAYQD02gf0IliFuGWyEKNuYgopjtxcisUI+bc="
+      },
+      "content/core/combat/rules-casting.yaml": {
+        "supportFiles/32_rules-casting.yaml": "sha256-PpX1dMSkCGhIJvkOjIOQPjqsbOBX4ffqzWqecaaGq6Y="
+      },
+      "content/core/combat/rules-delivery.yaml": {
+        "supportFiles/33_rules-delivery.yaml": "sha256-e8ZFP2GoL/baVBbn4l9cwbJoJmjy8xYyMjhE9uEnOXc="
+      },
+      "content/core/combat/rules-evaluation.yaml": {
+        "supportFiles/34_rules-evaluation.yaml": "sha256-JAiugrwO1km6USjg8uxmN6sTKoShiw+25ipYdb+/O10="
+      },
+      "content/core/combat/rules-hit-bodies.json": {
+        "supportFiles/35_rules-hit-bodies.json": "sha256-EomTASq9FAZus3b0bRWL+WiB9pw09FZ+LG9J3KRJFPc="
+      },
+      "content/core/combat/rules-minions.yaml": {
+        "supportFiles/36_rules-minions.yaml": "sha256-btyrvw0eQppudJ371ReXjbCMPakN7MS0A9+3I1whoZA="
+      },
+      "content/core/combat/rules-physicality.json": {
+        "supportFiles/37_rules-physicality.json": "sha256-oh0wxQHU674uAh78yK0w5IzEXo0Xsmd9mRJ50mXrqLM="
+      },
+      "content/core/combat/statuses-extra.yaml": {
+        "supportFiles/38_statuses-extra.yaml": "sha256-j/qSpO35cSBthH3bbXfJKL1Y2+DwrhcUkNnezxUoTWY="
+      },
+      "content/core/combat/statuses-roster.yaml": {
+        "supportFiles/39_statuses-roster.yaml": "sha256-xR70LrEWJ9lOsb/0P7gl6IjvOJaY2+A5ZPkE58LQGBI="
+      },
+      "content/core/combat/statuses-weaves.yaml": {
+        "supportFiles/40_statuses-weaves.yaml": "sha256-nkbU3qnkx5Mk5ZDDFaZnCg/fHNoE/cBa29Soxxcomqw="
+      },
+      "content/core/combat/statuses.yaml": {
+        "supportFiles/41_statuses.yaml": "sha256-Wp33T6RDox1yAsyMnALHc9yCrWmkIeKlHoeaG0uIXUY="
+      },
+      "content/core/combat/weaves-casting.yaml": {
+        "supportFiles/42_weaves-casting.yaml": "sha256-96XohJDgCht8PKSyUfdbsfDvJMMNqRKvb2bfCq5P/TE="
+      },
+      "content/core/combat/weaves-delivery.yaml": {
+        "supportFiles/43_weaves-delivery.yaml": "sha256-CMS+5m2pyBmthX/FKfPhJrxV1qJg8dRjsuNYpj54VMA="
+      },
+      "content/core/combat/weaves-goblinkin.json": {
+        "supportFiles/44_weaves-goblinkin.json": "sha256-saDoB9xf0f7NqrgXjsnFHre3mvEqZKYOV4NqpMWet0U="
+      },
+      "content/core/combat/weaves-projectiles.yaml": {
+        "supportFiles/45_weaves-projectiles.yaml": "sha256-LCPwSwA5xs0OXLqw3uXwXylDIe2poAHYUzQJGb7ZkN0="
+      },
+      "content/core/combat/weaves-proving.yaml": {
+        "supportFiles/46_weaves-proving.yaml": "sha256-pPT8HI7SSaakivK1Ps4K4XCUn29QDyQEti8qvix7l9c="
+      },
+      "content/core/combat/weaves-strikes.yaml": {
+        "supportFiles/47_weaves-strikes.yaml": "sha256-hKAYHQpR0lad4oAzv8Qi5c51U/juL8cmJpWBi010iLU="
+      },
+      "content/core/combat/weaves-undead.json": {
+        "supportFiles/48_weaves-undead.json": "sha256-AsDHYA9XmsgwV79ZTrEZaina66TMrdsaYK2aIU7VqEU="
+      },
+      "content/core/combat/weaves.yaml": {
+        "supportFiles/49_weaves.yaml": "sha256-LOB2iOeNCnYHITmgWkgtyetmONd9r8YJytAqW/JJqjY="
+      },
+      "content/core/dialogue/quartermaster.yaml": {
+        "supportFiles/50_quartermaster.yaml": "sha256-MHR96tlh0mM+l6hqjCjczXWifxRA9bVAns5FgCt6RWo="
+      },
+      "content/core/dialogue/villagers.yaml": {
+        "supportFiles/51_villagers.yaml": "sha256-tNik5cOSlkfOlOpYXQdZG2lugojSmlYeNBbtSphkI5Y="
+      },
+      "content/core/entities/behaviors-close-melee.json": {
+        "supportFiles/52_behaviors-close-melee.json": "sha256-V2st7Qoit7+qcOg4Hovs2ZmzSpyNQ80N6VI8xAjQ36Y="
+      },
+      "content/core/entities/behaviors-fauna.json": {
+        "supportFiles/53_behaviors-fauna.json": "sha256-2IghtQ5lho347369YTWwYBhvmadlGg3jPKWNRG99YIM="
+      },
+      "content/core/entities/behaviors-goblinkin.json": {
+        "supportFiles/54_behaviors-goblinkin.json": "sha256-eXajeIUy4Kg+eQOaXrL5v3kJ3Pz4x7eAMRE7svfe4os="
+      },
+      "content/core/entities/behaviors-undead.json": {
+        "supportFiles/55_behaviors-undead.json": "sha256-sZlnf3TCsroOh2O2IMpa3kvUn7ifprkDSSLWOxFBVn8="
+      },
+      "content/core/entities/behaviors.yaml": {
+        "supportFiles/56_behaviors.yaml": "sha256-ot6r90C5PziOFVoluHvbSeV8t4IcwfN9BHtn4YY9RZ8="
+      },
+      "content/core/entities/body-materials-fauna.json": {
+        "supportFiles/57_body-materials-fauna.json": "sha256-giuwyDL6q6tMx0K3X8lnsctEH5HS0/8fG2lxbQfQIGI="
+      },
+      "content/core/entities/body-materials.json": {
+        "supportFiles/58_body-materials.json": "sha256-s/ACt9Rm9b4MUwpFslHQf1ubXQPhdQShmxOtHP7/XQE="
+      },
+      "content/core/entities/callings.yaml": {
+        "supportFiles/59_callings.yaml": "sha256-7pskmXUkxR4Z1AeVmXckGLU+zI84tHBLLK/IvYIFcuI="
+      },
+      "content/core/entities/factions-goblinkin.json": {
+        "supportFiles/60_factions-goblinkin.json": "sha256-HxeajjPwk6PkFQC4oPdC7b888tovjM+FxON2GyAdp58="
+      },
+      "content/core/entities/factions-orcs.json": {
+        "supportFiles/61_factions-orcs.json": "sha256-r2ja4IGKMlgm75HNGFUB1jedH8QGK/eOulQwxU4Lc7M="
+      },
+      "content/core/entities/hit-bodies.json": {
+        "supportFiles/62_hit-bodies.json": "sha256-ClzbxDisnTjM0qH9uS/j1Gu5avyAVa9jS27KT3NfqMs="
+      },
+      "content/core/entities/loot-goblinkin.json": {
+        "supportFiles/63_loot-goblinkin.json": "sha256-+XchCR3S6wsQiwc37Z+CwB6YWwHWSAE84d/TTRmb+0A="
+      },
+      "content/core/entities/passive-choices.yaml": {
+        "supportFiles/64_passive-choices.yaml": "sha256-PTaRHS9+oqM7j8QiNYrpm9mTK/ukzEv8qgLb1u4+bUM="
+      },
+      "content/core/entities/passive-realms.yaml": {
+        "supportFiles/65_passive-realms.yaml": "sha256-Lp28Xcs9C8/+QMYSfsC4AVt6JwjiTLLAqxijR5rO7fg="
+      },
+      "content/core/entities/passives.yaml": {
+        "supportFiles/66_passives.yaml": "sha256-lMlYCY2VUTzN9CAHdxYwIQM47FwtdVXdDek1nAxSgMc="
+      },
+      "content/core/entities/patterns-delivery.yaml": {
+        "supportFiles/67_patterns-delivery.yaml": "sha256-eU1UyPCvdNU+9kpJkVvc8YesdcJmSD2b0zmyo+oNSp0="
+      },
+      "content/core/entities/patterns-fauna.json": {
+        "supportFiles/68_patterns-fauna.json": "sha256-+l3IrNaSZusAGKlbE4qOEC0AuNpnuCa3e6ClizJ8O7E="
+      },
+      "content/core/entities/patterns-gnashers.json": {
+        "supportFiles/69_patterns-gnashers.json": "sha256-o4W6pOQy9fB6N5fdMrpeGkgzKgm+ueKqHXdC2Yz8C3M="
+      },
+      "content/core/entities/patterns-goblinkin.json": {
+        "supportFiles/70_patterns-goblinkin.json": "sha256-eHu/LOXNmllIOOCrgid2skZsl7PPNUfhN8avoHFsl7k="
+      },
+      "content/core/entities/patterns-hit-bodies.json": {
+        "supportFiles/71_patterns-hit-bodies.json": "sha256-6aby8WzyKR8u1qi2LBkr3Pq3NVa2AeybH4FFTyG3L1k="
+      },
+      "content/core/entities/patterns-orcs.json": {
+        "supportFiles/72_patterns-orcs.json": "sha256-wmjXPxlOT7cjceFNVuSdNpXRvVq5khrKorXLwEn0Dc4="
+      },
+      "content/core/entities/patterns-proving.yaml": {
+        "supportFiles/73_patterns-proving.yaml": "sha256-DPZwoT20UAl6ogL9NU81Cj/ymuwnOdDtVu8bGLbljII="
+      },
+      "content/core/entities/patterns-undead.json": {
+        "supportFiles/74_patterns-undead.json": "sha256-Uv0BBX0dUxhIjaGL0xvC75ZFm7TwbSOkfaNAEL/THc0="
+      },
+      "content/core/entities/patterns.yaml": {
+        "supportFiles/75_patterns.yaml": "sha256-hzzh61+vZUzWhqQDr9nN52y9HwCitePFWhHLrXuk5rY="
+      },
+      "content/core/entry/flow.json": {
+        "supportFiles/76_flow.json": "sha256-F2dTyCbmJ7ajSzMGbiEh1Esa4FzjLy5ppEkzOJrCUs8="
+      },
+      "content/core/factions.yaml": {
+        "supportFiles/77_factions.yaml": "sha256-VSkIHvKTwbWTmGpDeoYxkGxbvd5NJ+tu+y1dVlSzfOM="
+      },
+      "content/core/items/affixes.yaml": {
+        "supportFiles/78_affixes.yaml": "sha256-snmKcF/j2SDWgFtrqG6ReoXB2hDtDLPP3T4QXkQZVbU="
+      },
+      "content/core/items/containers.yaml": {
+        "supportFiles/79_containers.yaml": "sha256-Qs2ypsFCmGducfmQo2npJ0h3KCbRWnAHvJwQ9RV8Q5I="
+      },
+      "content/core/items/contracts.yaml": {
+        "supportFiles/80_contracts.yaml": "sha256-+IYAxQ6Vuy/aC1q3GAHck++oW0DhiAmTpt9ACWA/L0g="
+      },
+      "content/core/items/items.yaml": {
+        "supportFiles/81_items.yaml": "sha256-4UrGY8550DnakDdASvYrz+03hw7bB7HSzvfyFCL7t80="
+      },
+      "content/core/items/loot.yaml": {
+        "supportFiles/82_loot.yaml": "sha256-2DSFJtULm+7q/jcdQ+0eO569n9SZOTXzU/XBRWx4Kxg="
+      },
+      "content/core/items/relics.yaml": {
+        "supportFiles/83_relics.yaml": "sha256-Q3IwutxEMT0xPDuoqM3SEmrUbT8ukAT3s1U5i3C1X3g="
+      },
+      "content/core/items/weave-items.yaml": {
+        "supportFiles/84_weave-items.yaml": "sha256-p1840gOsM3JwGuU28PYBBxvaUqMtj/BNhZ/gDEOAjDI="
+      },
+      "content/core/play/crafting.yaml": {
+        "supportFiles/85_crafting.yaml": "sha256-60U/EscRuWi+9dHgDwifPlh8gdTleoC0T4nh5fi8lB8="
+      },
+      "content/core/play/quests.yaml": {
+        "supportFiles/86_quests.yaml": "sha256-XmCEcEP+qtiJw+EaXftrPl4rOtGmGLGuPqIB0ndTkvE="
+      },
+      "content/core/play/station-services.yaml": {
+        "supportFiles/87_station-services.yaml": "sha256-XfPf+yT90meTQ1nEDhADsyumXiWOIDrQ7z/BSorChq0="
+      },
+      "content/core/play/stations.yaml": {
+        "supportFiles/88_stations.yaml": "sha256-qkOQ/Ujiiip/z6QgtnyGMD1yCwEESiVQdLav4U4ulvI="
+      },
+      "content/core/play/territory.yaml": {
+        "supportFiles/89_territory.yaml": "sha256-DeTzB/uh7vU+cvLzCeE69djEJcRvsbTF/c9BYA6ur7k="
+      },
+      "content/core/resources.yaml": {
+        "supportFiles/90_resources.yaml": "sha256-v5yLxbBwOd3pyoAt5ienUeQ8Kbmn3P4XiJuSQgO1q5M="
+      },
+      "content/core/rules-inventory.yaml": {
+        "supportFiles/91_rules-inventory.yaml": "sha256-TW4DEN2xitSLUB7DygVuos3wj8vLat2fob4Vlu0L1WU="
+      },
+      "content/core/rules.yaml": {
+        "supportFiles/92_rules.yaml": "sha256-8W82kFXzouALznozrFEyicjFrryRT3Sq59gBPZTlMFQ="
+      },
+      "content/core/slots.yaml": {
+        "supportFiles/93_slots.yaml": "sha256-XAe1IqkpM7m3mNqYs7lRQkD1K8QosSkCRtOgNSNXZR4="
+      },
+      "content/core/threads.yaml": {
+        "supportFiles/94_threads.yaml": "sha256-S1ofPkSfDSCTvA5dAOjbDqDQiLlwORul5tMT6LGJRo4="
+      },
+      "content/core/ui/ability-bindings.json": {
+        "supportFiles/95_ability-bindings.json": "sha256-APqx4H1mFaP995siLi17fmeWYxohjCnoiCyabw7RuIk="
+      },
+      "content/core/ui/ability-icons.json": {
+        "supportFiles/96_ability-icons.json": "sha256-n06sU7nGmixAre22nlNVC3XNigHzhE4FyciQHqB3zOM="
+      },
+      "content/core/ui/ability-style.json": {
+        "supportFiles/97_ability-style.json": "sha256-YzwedEg7mzpyDU+PxUMBC3l/TGhZMAfNFr1j71/IG5s="
+      },
+      "content/core/ui/cast-forecasts.yaml": {
+        "supportFiles/98_cast-forecasts.yaml": "sha256-Wf5svtQXCJ9NVHtsiTOEI0TLnU5aAHE8U7hkGlolUeQ="
+      },
+      "content/core/ui/cast-visuals.yaml": {
+        "supportFiles/99_cast-visuals.yaml": "sha256-m7hhDQaHBAoWSD+Q/1mU2Tg+p2VjpoqhqAZJZ652t4M="
+      },
+      "content/core/ui/entry.json": {
+        "supportFiles/100_entry.json": "sha256-gXURfQG+xaRMoiNDh8hpezQWJKSfX4bNqg14ZxrUBVo="
+      },
+      "content/core/ui/icons.yaml": {
+        "supportFiles/101_icons.yaml": "sha256-Sw7FcVB7uYHw69f8lCHg4F16iFcBImYdbdR9fT1Pqzw="
+      },
+      "content/core/ui/input.yaml": {
+        "supportFiles/102_input.yaml": "sha256-I9mIcJTYFfMb+DaoeRJwXBBJOi9rzffYCwFukQDw7mA="
+      },
+      "content/core/ui/layout.yaml": {
+        "supportFiles/103_layout.yaml": "sha256-59dW0RYTWPXCMRepzGxpy5r/+0SAWZzAjexXz2Kt6Mc="
+      },
+      "content/core/ui/legacy-icons.yaml": {
+        "supportFiles/104_legacy-icons.yaml": "sha256-XxNQ2HCHhev+hTZNkY7gCSdLjchvnVpUmrZ0xrTD0bE="
+      },
+      "content/core/ui/loading.json": {
+        "supportFiles/105_loading.json": "sha256-t+Qdb012IdnYwi5sOmaMVMTQZu6w6x2SvyzBm4V3fr8="
+      },
+      "content/core/ui/options.yaml": {
+        "supportFiles/106_options.yaml": "sha256-7EXhyDRDM5Aj9PQNJlQGhMISPPgY6/eYkTl5fy7LV7M="
+      },
+      "content/core/ui/pages.yaml": {
+        "supportFiles/107_pages.yaml": "sha256-0ZDnyb/dpku22hU6FKf69Iz3xs+2TcA+i76ju4iRdLY="
+      },
+      "content/core/ui/sheet.yaml": {
+        "supportFiles/108_sheet.yaml": "sha256-urhnwEfLZ6Dofipv7ekY9UbEXHySkfr4ikm7R2w4Few="
+      },
+      "content/core/ui/themes.yaml": {
+        "supportFiles/109_themes.yaml": "sha256-bNgoPTv+0nZ2ckRmCDwoktBSIDnoYXI6cXcReZ9RzAY="
+      },
+      "content/core/vendors.yaml": {
+        "supportFiles/110_vendors.yaml": "sha256-5+cTXJcGRf+/HkD86gVETuVJFc9Y3DhIDHxIbeIkRxw="
+      },
+      "content/core/world/biomes.yaml": {
+        "supportFiles/111_biomes.yaml": "sha256-rFMjZYbsleZPRG8Lmg7F2VI0GSp7RXTg6/rWDNUbFOM="
+      },
+      "content/core/world/events.yaml": {
+        "supportFiles/112_events.yaml": "sha256-l8viAGWnln023vCqt32Tx8ALaE6JYpq5UJHqk711jB8="
+      },
+      "content/core/world/landmarks.yaml": {
+        "supportFiles/113_landmarks.yaml": "sha256-UyAeFdZ82ad2a8aqmrT5/XFdqQtgYdEwe/5ART8uWMw="
+      },
+      "content/core/world/pois-goblinkin.json": {
+        "supportFiles/114_pois-goblinkin.json": "sha256-8ZHkyBbF9mBWhrHNw7cz9th0ulmL22OO6HxLwccImIY="
+      },
+      "content/core/world/pois-undead.json": {
+        "supportFiles/115_pois-undead.json": "sha256-iP3riBpEuXGATxhl/7gc4llRL5pFxw1gndY0C9so9tM="
+      },
+      "content/core/world/pois.yaml": {
+        "supportFiles/116_pois.yaml": "sha256-fFelPNhYpbt2+HG9edu6qUQ8keZBQDQ8mxuDjp/in4o="
+      },
+      "content/core/world/regions.yaml": {
+        "supportFiles/117_regions.yaml": "sha256-745cv3qvFrmKWOJfyxDXUNl+M7WnuoAIR9T0nTfVC+4="
+      },
+      "content/core/world/spawns-goblinkin.json": {
+        "supportFiles/118_spawns-goblinkin.json": "sha256-ChBXpeiMPGkF923teqTfW+Lz13vYXK8zpBLaBPJDh8w="
+      },
+      "content/core/world/spawns-undead.json": {
+        "supportFiles/119_spawns-undead.json": "sha256-jv/3tO/sITkMNU49vENvIEh/r3QmxACVcFj9/0vWDB8="
+      },
+      "runtimeconfig.bin": {
+        "supportFiles/120_runtimeconfig.bin": "sha256-Pc5C6nODvpEAnV/uRf1L+2y0rkCgVV2jmJdR+4jaaTA="
+      }
+    }
+  },
+  "debugLevel": -1,
+  "globalizationMode": "invariant"
+}

@@ -3,115 +3,154 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Hollow Wake MMO in the browser: a client for the authoritative server over WebSocket." />
 <meta name="color-scheme" content="dark" />
-<title>Hollow Wake MMO</title>
+<title>Hollow Wake MMO - in-page server</title>
 <link rel="icon" href="./favicon.ico" sizes="any" />
 <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="stylesheet" href="./assets/style-HnI3Wv43.css" />
 <style>
-  #boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  #boot { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
           background: #0b0d10; color: #cfd6e0; font: 14px/1.6 system-ui, sans-serif; z-index: 9999;
           text-align: center; padding: 24px; }
   #boot.hide { display: none; }
-  #boot small { display: block; opacity: .6; margin-top: 8px; font-size: 12px; }
   #boot.err { color: #ff9c9c; }
+  #boot small { display: block; opacity: .6; margin-top: 8px; font-size: 12px; }
 </style>
 </head>
 <body>
 <div id="app"></div>
 <noscript>Hollow Wake MMO needs JavaScript and WebGL.</noscript>
-<div id="boot">正在加载 Hollow Wake…<small id="boot-detail">选择加速线路</small></div>
+<div id="boot"><div>正在启动页内服务端…<small id="boot-detail">init</small></div></div>
 <script type="module">
-/* ---------------------------------------------------------------
- * GitHub Pages + gh-proxy 加速引导
- * 背景：GitHub Pages 单连接吞吐极低，1.9MB 主包会卡住加载。
- * 加速站对 raw 文件返回 text/plain，不能直接作为 <script type="module" src>，
- * 因此这里 fetch 文本 -> Blob -> import；CSS 取回文本改写 url() 后内联。
- * ------------------------------------------------------------- */
-const OWNER = 'zay448345045';
-const REPO = 'ds-demo';
-const TAG = 'v1';
-const ASSETS = { js: 'assets/index-tRLONO0W.js', css: 'assets/style-HnI3Wv43.css' };
-
-const PROXIES = [
-  `https://gh.jsdelivr.fyi/https://raw.githubusercontent.com/${OWNER}/${REPO}/${TAG}/`,
-  `https://github.fxxk.dedyn.io/https://raw.githubusercontent.com/${OWNER}/${REPO}/${TAG}/`,
-  `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@${TAG}/`,
-];
-const sameOrigin = new URL('./', location.href).href;
-
 const boot = document.getElementById('boot');
 const detail = document.getElementById('boot-detail');
 const say = (t) => { if (detail) detail.textContent = t; };
 const fail = (e) => {
   if (boot) { boot.classList.add('err'); boot.classList.remove('hide'); }
-  if (detail) detail.textContent = '加载失败：' + (e && e.message ? e.message : e) + '（点击页面重试）';
-  document.body.addEventListener('click', () => location.reload(), { once: true });
+  say('失败：' + (e && e.message ? e.message : e));
+  console.error(e);
+  window.__error = String(e);
 };
 
-const useAccel = /(^|\.)github\.io$/i.test(location.hostname)
-  || new URLSearchParams(location.search).has('accel');
-
-async function probe(base) {
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), 6000);
-  try {
-    const res = await fetch(base + ASSETS.js, { cache: 'no-store', signal: ctl.signal });
-    if (res.ok || res.status === 206) { try { await res.body?.cancel(); } catch (_) {} return true; }
-    return false;
-  } catch (_) { return false; } finally { clearTimeout(timer); }
+function b64(u8) {
+  let s = '';
+  const CH = 0x8000;
+  for (let i = 0; i < u8.length; i += CH) s += String.fromCharCode.apply(null, u8.subarray(i, i + CH));
+  return btoa(s);
+}
+function unb64(str) {
+  const bin = atob(str);
+  const u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return u.buffer;
 }
 
-async function pickBase() {
-  if (!useAccel) return sameOrigin;
-  for (const p of PROXIES) {
-    say('测速 ' + new URL(p).host);
-    if (await probe(p)) return p;
+const sockets = new Set();
+class LocalSocket extends EventTarget {
+  constructor(url) {
+    super();
+    this.url = url;
+    this.readyState = 0;
+    this.binaryType = 'arraybuffer';
+    this.onopen = this.onmessage = this.onclose = this.onerror = null;
+    this._l = { open: [], message: [], close: [], error: [] };
+    sockets.add(this);
+    setTimeout(() => this._open(), 0);
   }
-  say('加速站不可用，回退同源');
-  return sameOrigin;
+  _emit(type, ev) {
+    const h = this['on' + type];
+    if (typeof h === 'function') { try { h.call(this, ev); } catch (e) { console.error(e); } }
+    for (const f of this._l[type]) { try { f.call(this, ev); } catch (e) { console.error(e); } }
+  }
+  _open() { if (this.readyState !== 0) return; this.readyState = 1; this._emit('open', new Event('open')); }
+  _deliver(buf) { if (this.readyState !== 1) return; this._emit('message', { data: buf, type: 'message' }); }
+  _shut(reason) {
+    if (this.readyState === 3) return;
+    this.readyState = 3; sockets.delete(this);
+    this._emit('close', { code: 1000, reason: reason || '', wasClean: true, type: 'close' });
+  }
+  addEventListener(t, f, o) { if (this._l[t]) this._l[t].push(f); else super.addEventListener(t, f, o); }
+  removeEventListener(t, f, o) {
+    const a = this._l[t];
+    if (a) { const i = a.indexOf(f); if (i >= 0) a.splice(i, 1); } else super.removeEventListener(t, f, o);
+  }
+  send(data) {
+    if (this.readyState !== 1) throw new Error('socket is not open');
+    let u8;
+    if (data instanceof ArrayBuffer) u8 = new Uint8Array(data);
+    else if (ArrayBuffer.isView(data)) u8 = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+    else if (typeof data === 'string') u8 = new TextEncoder().encode(data);
+    else return;
+    const r = window.__E.Send(b64(u8));
+    if (r !== 'ok') console.warn('engine send:', r);
+  }
+  close() { this._shut('client'); }
+}
+LocalSocket.CONNECTING = 0; LocalSocket.OPEN = 1; LocalSocket.CLOSING = 2; LocalSocket.CLOSED = 3;
+window.WebSocket = LocalSocket;
+
+let pumpBusy = false;
+function pump() {
+  const E = window.__E;
+  if (!E || pumpBusy) return;
+  pumpBusy = true;
+  try {
+    const s = E.Pump();
+    if (s) {
+      for (const line of s.split('\n')) {
+        if (!line) continue;
+        const buf = unb64(line);
+        for (const sk of [...sockets]) sk._deliver(buf.slice(0));
+      }
+    }
+  } catch (e) { console.error('pump', e); } finally { pumpBusy = false; }
 }
 
-async function loadCss(base) {
-  const res = await fetch(base + ASSETS.css, { cache: 'no-store' });
-  if (!res.ok) throw new Error('CSS ' + res.status);
-  let css = await res.text();
-  const dir = base + ASSETS.css.slice(0, ASSETS.css.lastIndexOf('/') + 1);
-  css = css.replace(/url\(\s*(['"]?)([^)'"]+)\1\s*\)/g, (m, q, u) => {
-    if (/^(data:|https?:|\/\/|#)/i.test(u)) return m;
-    const clean = u.replace(/^\.\//, '').replace(/^\//, '');
-    return `url("${dir}${clean}")`;
-  });
-  const style = document.createElement('style');
-  style.textContent = css;
-  document.head.appendChild(style);
-}
-
-async function loadJs(base) {
-  const res = await fetch(base + ASSETS.js, { cache: 'no-store' });
-  if (!res.ok) throw new Error('JS ' + res.status);
+async function loadClient() {
+  const res = await fetch('./assets/index-tRLONO0W.js', { cache: 'no-store' });
+  if (!res.ok) throw new Error('client script HTTP ' + res.status);
   const code = await res.text();
-  const blob = new Blob([code], { type: 'text/javascript' });
-  const url = URL.createObjectURL(blob);
-  window.__ASSET_ROOT__ = base;
-  try {
-    await import(url);
-  } finally {
-    URL.revokeObjectURL(url);
-  }
+  const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+  try { await import(url); } finally { setTimeout(() => URL.revokeObjectURL(url), 60000); }
 }
+
+function autoLogin() {
+  let tries = 0;
+  const timer = setInterval(() => {
+    const host = document.getElementById('login-host');
+    if (!host) { if (++tries > 300) clearInterval(timer); return; }
+    clearInterval(timer);
+    host.value = 'localhost';
+    const port = document.getElementById('login-port'); if (port) port.value = '7778';
+    const acc = document.getElementById('login-account'); if (acc) acc.value = 'Player';
+    const tok = document.getElementById('login-token'); if (tok) tok.value = 'dev';
+    const btn = document.getElementById('login-connect'); if (btn) btn.click();
+    say('已请求登入页内服务端');
+  }, 100);
+}
+
+window.__engineStatus = () => (window.__E ? window.__E.Status() : 'no engine');
+window.__engineLog = () => (window.__E ? window.__E.Log() : '');
 
 (async () => {
   try {
-    const base = await pickBase();
-    say(base === sameOrigin ? '同源加载' : '加速线路 ' + new URL(base).host);
-    await loadCss(base);
-    await loadJs(base);
-    if (boot) boot.classList.add('hide');
-  } catch (e) {
-    console.error('[boot]', e);
-    fail(e);
-  }
+    say('加载 .NET 运行时…');
+    const { dotnet } = await import('./_framework/dotnet.js');
+    const rt = await dotnet.create();
+    say('启动权威服务端（WASM）…');
+    const asm = await rt.getAssemblyExports(rt.getConfig().mainAssemblyName);
+    window.__E = asm.HollowWake.Wasm.Engine;
+    const started = window.__E.Start();
+    console.log('[local-server]', started);
+    say('服务端就绪：' + started);
+    setInterval(pump, 50);
+    pump();
+    say('加载客户端…');
+    await loadClient();
+    boot.classList.add('hide');
+    autoLogin();
+    window.__booted = true;
+  } catch (e) { fail(e); }
 })();
 </script>
 </body>
