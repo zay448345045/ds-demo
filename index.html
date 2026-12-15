@@ -139,6 +139,37 @@ async function pickMirror() {
   return ok.length ? ok[0] : null;
 }
 
+function patchFetch(root) {
+  const orig = window.fetch.bind(window);
+  window.fetch = function (input, init) {
+    let abs;
+    try {
+      abs = new URL(typeof input === 'string' ? input : (input && input.url) || '', location.href);
+    } catch (e) { return orig(input, init); }
+    const m = abs.origin === location.origin && abs.pathname.match(/\/_framework\/(.+)$/);
+    if (!m) return orig(input, init);
+    const name = m[1];
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 25000);
+    if (init && init.signal) init.signal.addEventListener('abort', () => ctl.abort());
+    return orig(root + '_framework/' + name, { signal: ctl.signal, cache: 'force-cache' })
+      .then((r) => {
+        if (!r.ok) throw new Error(name + ' ' + r.status);
+        const ct = /\.wasm$/.test(name) ? 'application/wasm'
+          : /\.json$/.test(name) ? 'application/json'
+          : /\.js$/.test(name) ? 'text/javascript'
+          : /\.dat$/.test(name) ? 'application/octet-stream'
+          : 'text/plain; charset=utf-8';
+        return new Response(r.body, { status: 200, headers: { 'Content-Type': ct } });
+      })
+      .catch((e) => {
+        console.log('[accel-miss]', name, String((e && e.message) || e).slice(0, 80));
+        return orig(input, init);
+      })
+      .finally(() => clearTimeout(timer));
+  };
+}
+
 function fwUrl(p) {
   const rel = String(p).replace(/^\.?\/*/, '').replace(/^_framework\//, '');
   return assetRoot + '_framework/' + rel;
@@ -176,7 +207,7 @@ window.__engineLog = () => (window.__E ? window.__E.Log() : '');
     let accelerated = false;
     if (wantAccel()) {
       const picked = await pickMirror();
-      if (picked) { assetRoot = picked.base; accelerated = true; say('加速源：' + assetRoot); }
+      if (picked) { assetRoot = picked.base; accelerated = true; patchFetch(assetRoot); say('加速源：' + assetRoot); }
       else say('加速源不可用，回退同源（较慢）');
     }
     const { dotnet } = await import('./_framework/dotnet.js');
